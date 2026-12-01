@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <title>PuntenOverzicht</title>
+  <style>
+    body { font-family: system-ui, sans-serif; width: 320px; padding: 16px; color: #262626; }
+    h1 { font-size: 1.1rem; margin: 0 0 12px 0; }
+    label { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+    small { color: #666; display: block; margin-top: 14px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h1>PuntenOverzicht instellingen</h1>
+  <label>
+    <input type="checkbox" id="darkMode" />
+    Donkere modus op Smartschool
+  </label>
+  <label>
+    Markeer scores onder
+    <input type="number" id="lowThreshold" min="0" max="1" step="0.05" style="width: 60px" />
+    (fractie, bv. 0.5 = 50%)
+  </label>
+  <small>
+    Onafhankelijke extensie, niet van Smartschool of Cegeka.
+    Alle verwerking gebeurt lokaal in je browser: geen tracking, geen externe servers.
+  </small>
+  <script src="options.js"></script>
+</body>
+</html>

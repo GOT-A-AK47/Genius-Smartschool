@@ -1,0 +1,11 @@
+html.puntenoverzicht-dark {
+  filter: invert(1) hue-rotate(180deg);
+  background: #0d0d0d;
+}
+
+html.puntenoverzicht-dark img,
+html.puntenoverzicht-dark video,
+html.puntenoverzicht-dark picture,
+html.puntenoverzicht-dark [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg);
+}
