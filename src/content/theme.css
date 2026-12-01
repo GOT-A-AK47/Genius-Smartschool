@@ -42,17 +42,66 @@ html.puntenoverzicht-dark .notification__btn {
   color: #e6e6ea !important;
 }
 
-/* ---- Topnavigatie ---- */
+/* ---- Topnavigatie (instelbare kleur via --po-nav, ook buiten dark mode) ---- */
+html .topnav,
+html .topnav__menu,
+html .topnav__menuitem,
+html .topnav__btn {
+  background-color: var(--po-nav, transparent) !important;
+}
+
 html.puntenoverzicht-dark .topnav,
 html.puntenoverzicht-dark .topnav__menu,
 html.puntenoverzicht-dark .topnav__menuitem,
 html.puntenoverzicht-dark .topnav__btn {
-  background-color: #26262c !important;
   color: #e6e6ea !important;
 }
 
 html.puntenoverzicht-dark .smsc-topnav .topnav__menu-arrow:after {
-  border-color: #26262c transparent !important;
+  border-color: var(--po-nav, #26262c) transparent !important;
+}
+
+/* ---- Planner & algemene elementen: knoppen, tabbladen, zoekbalk ---- */
+html.puntenoverzicht-dark button:not(.po-grid-btn):not(.po-close),
+html.puntenoverzicht-dark .btn,
+html.puntenoverzicht-dark [class*="tab"],
+html.puntenoverzicht-dark [class*="Tab"],
+html.puntenoverzicht-dark [class*="button"],
+html.puntenoverzicht-dark [class*="Button"],
+html.puntenoverzicht-dark [class*="chip"],
+html.puntenoverzicht-dark [class*="filter"] {
+  background-color: #2b2b31 !important;
+  color: #e6e6ea !important;
+  border-color: #3a3a42 !important;
+}
+
+/* Fallback: inline witte achtergronden worden donker (!important wint van inline) */
+html.puntenoverzicht-dark [style*="background-color: rgb(255"],
+html.puntenoverzicht-dark [style*="background-color: #fff"],
+html.puntenoverzicht-dark [style*="background-color: white"],
+html.puntenoverzicht-dark [style*="background: #fff"],
+html.puntenoverzicht-dark [style*="background: white"] {
+  background-color: #1f1f24 !important;
+  color: #e6e6ea !important;
+}
+
+/* Kalender- en takenblokken in de planner */
+html.puntenoverzicht-dark [class*="calendar"],
+html.puntenoverzicht-dark [class*="Calendar"],
+html.puntenoverzicht-dark [class*="planner"],
+html.puntenoverzicht-dark [class*="Planner"],
+html.puntenoverzicht-dark [class*="todo"],
+html.puntenoverzicht-dark [class*="Todo"],
+html.puntenoverzicht-dark [class*="task"],
+html.puntenoverzicht-dark [class*="Task"] {
+  background-color: #1f1f24 !important;
+  color: #e6e6ea !important;
+}
+
+html.puntenoverzicht-dark [class*="calendar"] [class*="day"],
+html.puntenoverzicht-dark [class*="calendar"] td,
+html.puntenoverzicht-dark [class*="calendar"] th {
+  border-color: #3a3a42 !important;
 }
 
 /* ---- Zijbalk / navigatie ---- */

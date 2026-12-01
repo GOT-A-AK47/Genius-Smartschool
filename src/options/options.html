@@ -2,29 +2,163 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8" />
-  <title>PuntenOverzicht</title>
+  <title>Genius Smartschool – Instellingen</title>
   <style>
-    body { font-family: system-ui, sans-serif; width: 320px; padding: 16px; color: #262626; }
-    h1 { font-size: 1.1rem; margin: 0 0 12px 0; }
-    label { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
-    small { color: #666; display: block; margin-top: 14px; line-height: 1.4; }
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0; padding: 16px;
+      background: #17171a; color: #e6e6ea;
+    }
+    h1 { font-size: 1.15rem; margin: 0 0 4px 0; }
+    .subtitle { color: #9a9aa2; font-size: 0.85rem; margin-bottom: 18px; }
+    .section {
+      background: #1f1f24; border: 1px solid #3a3a42; border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 12px;
+    }
+    .section h2 { font-size: 0.95rem; margin: 0 0 10px 0; }
+    .row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 8px 0; border-bottom: 1px solid #2b2b31;
+    }
+    .row:last-child { border-bottom: none; }
+    .row label { font-size: 0.9rem; }
+    input[type="color"] {
+      width: 44px; height: 30px; border: 1px solid #3a3a42;
+      border-radius: 6px; background: none; cursor: pointer;
+    }
+    input[type="number"] {
+      width: 70px; padding: 5px 8px; border: 1px solid #3a3a42;
+      border-radius: 6px; background: #2b2b31; color: #e6e6ea;
+    }
+    input[type="file"] { color: #9a9aa2; font-size: 0.85rem; max-width: 200px; }
+    .switch { position: relative; width: 42px; height: 24px; flex: none; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #3a3a42; border-radius: 24px; transition: 0.2s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 18px; width: 18px;
+      left: 3px; top: 3px; background: #e6e6ea; border-radius: 50%;
+      transition: 0.2s;
+    }
+    input:checked + .slider { background: #ff520e; }
+    input:checked + .slider:before { transform: translateX(18px); }
+    .hint { display: block; color: #9a9aa2; font-size: 0.78rem; margin-top: 2px; }
+    footer { color: #9a9aa2; font-size: 0.78rem; line-height: 1.5; margin-top: 8px; }
+    #profilePreview {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 1px solid #3a3a42; display: none;
+    }
+    .status { color: #4caf50; font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+    .status.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <h1>PuntenOverzicht instellingen</h1>
-  <label>
-    <input type="checkbox" id="darkMode" />
-    Donkere modus op Smartschool
-  </label>
-  <label>
-    Markeer scores onder
-    <input type="number" id="lowThreshold" min="0" max="1" step="0.05" style="width: 60px" />
-    (fractie, bv. 0.5 = 50%)
-  </label>
-  <small>
-    Onafhankelijke extensie, niet van Smartschool of Cegeka.
-    Alle verwerking gebeurt lokaal in je browser: geen tracking, geen externe servers.
-  </small>
+  <h1>Genius Smartschool</h1>
+  <div class="subtitle">Instellingen &mdash; alles wordt lokaal opgeslagen op dit toestel.</div>
+
+  <div class="section">
+    <h2>Thema</h2>
+    <div class="row">
+      <label>Donkere modus</label>
+      <span class="switch"><input type="checkbox" id="darkMode" /><span class="slider"></span></span>
+    </div>
+    <div class="row">
+      <label>Kleur navigatiebalk <span class="hint">Ook als donkere modus uitstaat.</span></label>
+      <input type="color" id="navColor" value="#26262c" />
+    </div>
+    <div class="row">
+      <label>Achtergrondkleur pagina</label>
+      <input type="color" id="bgColor" value="#17171a" />
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Profiel</h2>
+    <div class="row">
+      <label>
+        Eigen profielfoto
+        <span class="hint">Vervangt je Smartschool-avatar overal. JPG of PNG.</span>
+      </label>
+      <span style="display:flex; align-items:center; gap:8px;">
+        <img id="profilePreview" alt="Voorbeeld" />
+        <input type="file" id="profileImage" accept="image/*" />
+      </span>
+    </div>
+    <div class="row">
+      <label>Profielfoto terugzetten</label>
+      <button id="resetProfile" style="padding:5px 12px; border-radius:6px; border:1px solid #3a3a42; background:#2b2b31; color:#e6e6ea; cursor:pointer;">Verwijderen</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Startpagina</h2>
+    <div class="row">
+      <label>
+        Genius-widget tonen
+        <span class="hint">Snelkoppelingen + gemiddelde per vak op je startpagina.</span>
+      </label>
+      <span class="switch"><input type="checkbox" id="showWidget" checked /><span class="slider"></span></span>
+    </div>
+    <div class="row">
+      <label>Gemiddeldes per vak in de widget</label>
+      <span class="switch"><input type="checkbox" id="showAverages" checked /><span class="slider"></span></span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Schoolkleuren</h2>
+    <div class="row">
+      <label>
+        Groen vanaf (%)
+        <span class="hint">Vanaf deze score is een punt groen.</span>
+      </label>
+      <input type="number" id="greenAt" min="0" max="100" step="1" value="68" />
+    </div>
+    <div class="row">
+      <label>
+        Geel vanaf (%)
+        <span class="hint">Tussen deze waarde en groen is geel; daaronder rood.</span>
+      </label>
+      <input type="number" id="yellowAt" min="0" max="100" step="1" value="50" />
+    </div>
+    <div class="row">
+      <label>Kleur groen</label>
+      <input type="color" id="cGreen" value="#2e7d32" />
+    </div>
+    <div class="row">
+      <label>Kleur geel</label>
+      <input type="color" id="cYellow" value="#f9a825" />
+    </div>
+    <div class="row">
+      <label>Kleur rood</label>
+      <input type="color" id="cRed" value="#d32f2f" />
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Punten</h2>
+    <div class="row">
+      <label>
+        Rode drempel
+        <span class="hint">Scores onder deze fractie worden rood (0.5 = 50%).</span>
+      </label>
+      <input type="number" id="lowThreshold" min="0" max="1" step="0.05" value="0.5" />
+    </div>
+    <div class="row">
+      <label>Percentage naast elke score</label>
+      <span class="switch"><input type="checkbox" id="showPercent" checked /><span class="slider"></span></span>
+    </div>
+  </div>
+
+  <div class="status" id="status">Opgeslagen ✓</div>
+  <footer>
+    Onafhankelijke extensie, niet van Smartschool of Cegeka. Geen tracking, geen externe
+    servers &mdash; alle instellingen blijven op dit toestel.
+  </footer>
   <script src="options.js"></script>
 </body>
 </html>

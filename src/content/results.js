@@ -14,6 +14,14 @@
 
   const pct = (num, den) => (Math.round((num / den) * 1000) / 10).toString() + "%";
 
+  let colorSettings = { greenAt: 0.68, yellowAt: 0.5, cGreen: "#2e7d32", cYellow: "#f9a825", cRed: "#d32f2f" };
+
+  function colorFor(frac) {
+    if (frac >= colorSettings.greenAt) return colorSettings.cGreen;
+    if (frac >= colorSettings.yellowAt) return colorSettings.cYellow;
+    return colorSettings.cRed;
+  }
+
   async function fetchEvaluations() {
     const res = await fetch("/results/api/v1/evaluations?itemsOnPage=500", {
       credentials: "same-origin",
@@ -56,7 +64,7 @@
     const td = el("td", "po-total");
     if (den > 0) {
       td.textContent = pct(num, den);
-      if (num / den < threshold) td.classList.add("po-low");
+      td.style.color = colorFor(num / den);
     }
     return td;
   }
@@ -242,7 +250,8 @@
           cx: x(i),
           cy: y(p.pct),
           r: 4,
-          class: p.pct < threshold ? "po-point po-point-low" : "po-point",
+          class: "po-point",
+          style: `fill:${colorFor(p.pct)}`,
         }));
         if (i % labelEvery === 0) {
           svg.appendChild(mk("text", { x: x(i), y: H - 6, class: "po-axis-text", "text-anchor": "middle" }, (p.date || "").slice(0, 5)));
@@ -269,8 +278,22 @@
   }
 
   async function openGrid() {
-    const settings = await chrome.storage.sync.get({ lowThreshold: 0.5 });
-    const threshold = settings.lowThreshold;
+    const stored = await chrome.storage.local.get({
+      lowThreshold: 0.5,
+      greenAt: 68,
+      yellowAt: 50,
+      cGreen: "#2e7d32",
+      cYellow: "#f9a825",
+      cRed: "#d32f2f",
+    });
+    colorSettings = {
+      greenAt: stored.greenAt / 100,
+      yellowAt: stored.yellowAt / 100,
+      cGreen: stored.cGreen,
+      cYellow: stored.cYellow,
+      cRed: stored.cRed,
+    };
+    const threshold = stored.lowThreshold;
     const existing = document.querySelector(".po-backdrop");
     if (existing) existing.remove();
 

@@ -1,16 +1,19 @@
-# PuntenOverzicht
+# Genius Smartschool
 
 Een onafhankelijke, privacy-first browserextensie die Smartschool handiger maakt voor leerlingen.
 
-> **Niet-officieel.** Deze extensie is niet gemaakt door, verbonden met of ondersteund door Smartschool of Cegeka.
+> **Niet-officieel.** Deze extensie is niet gemaakt door, verbonden met of ondersteund door Smartschool of Cegeka. Bedoeld voor gebruik op privé-toestellen.
 
 ## Features
 
-- **Resultaten-grid**: een "Grid"-knop op de Resultaten-pagina opent een overzichtstabel met percentages per vak per periode, plus een totaalrij en een samenvattingsweergave van alle periodes.
-- **Puntentotalen**: automatische totalen bij je punten in de Grades-pagina (zowel grid- als lijstweergave).
-- **Donkere modus**: optionele dark mode op heel Smartschool.
-- **Cijfertrend**: in de grid-weergave een "Trend"-tab met een grafiek per vak: alle scores chronologisch, gemiddeldenlijn en rode markering onder de drempel.
-- **Lage-scoremarkering**: scores onder een zelf ingestelde drempel (standaard 50%) worden rood gemarkeerd.
+- **Resultaten-grid**: een "Grid"-knop op de Resultaten-pagina opent een overlay met percentages per vak per periode, totaalrijen en een samenvattingsweergave van alle periodes.
+- **Cijfertrend**: grafiek per vak met al je scores chronologisch, gemiddeldenlijn en schoolkleuren.
+- **Puntentotalen**: automatische totalen bij je punten in de Grades-pagina (grid- en lijstweergave).
+- **Percentage naast elke score** in de puntenlijst.
+- **Genius-widget op de startpagina**: snelkoppelingen + gemiddelde per vak (aan/uit te zetten).
+- **Schoolkleuren**: groen/geel/rood volgens zelf in te stellen drempels en kleuren.
+- **Donkere modus**: echte donkere thema's per element (geen kleurinverter).
+- **Aanpasbaar uiterlijk**: navigatiebalkleur, achtergrondkleur en eigen profielfoto.
 
 ## Privacy
 
@@ -27,20 +30,20 @@ Een onafhankelijke, privacy-first browserextensie die Smartschool handiger maakt
 
 ## Publiceren naar de Chrome Web Store
 
-1. Maak een zip van de extensiemap (de map met `manifest.json` — selecteer de bestanden, niet de bovenliggende map).
+1. Maak een zip van de extensiemap (selecteer de bestanden, niet de bovenliggende map).
 2. Registreer als [Chrome Web Store-ontwikkelaar](https://chrome.google.com/webstore/devconsole) (eenmalige fee $5).
-3. Upload de zip, vul de beschrijving in en voeg de verplichte privacyverklaring toe (vermeld: er worden geen gebruikersgegevens verzameld).
+3. Upload de zip, vul de beschrijving in en voeg de verplichte privacyverklaring toe (er worden geen gebruikersgegevens verzameld).
 4. Verstuur voor review; goedkeuring duurt doorgaans enkele dagen.
-5. Na publicatie: deel de store-link met leerlingen. Op beheerde schoollaptops beslist de school-IT welke extensies toegelaten zijn — overleg met hen over het toestaan (allowlist) van de extensie.
 
 ## Structuur
 
 ```
-manifest.json           Manifest V3
-src/content/results.js  Grid-overzicht + totalen op Resultaten
-src/content/grades.js   Totalen op Grades
-src/content/theme.js/.css  Donkere modus
-src/options/            Instellingen-popup
+manifest.json            Manifest V3
+src/content/results.js  Grid-overlay + totalen + trendgrafiek op Resultaten
+src/content/grades.js    Totalen + percentages op Grades
+src/content/homepage.js  Genius-widget op de startpagina
+src/content/theme.js/.css  Donkere modus + kleuren + profielfoto
+src/options/             Instellingenmenu
 ```
 
 ## Licentie
