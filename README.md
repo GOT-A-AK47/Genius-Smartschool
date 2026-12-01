@@ -1,1 +1,1 @@
-# Genius-Smartschool
+# OutSmart
