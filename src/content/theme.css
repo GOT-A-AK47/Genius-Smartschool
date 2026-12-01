@@ -1,0 +1,200 @@
+/* Echte donkere modus: gerichte thema-regels per elementtype,
+   geen kleurinverter (foto's/video's blijven ongemoeid). */
+
+html.puntenoverzicht-dark,
+html.puntenoverzicht-dark body {
+  background-color: #17171a !important;
+  color: #e6e6ea !important;
+  color-scheme: dark;
+}
+
+/* ---- Hoofdcontainers & panelen ---- */
+html.puntenoverzicht-dark #smscMain,
+html.puntenoverzicht-dark #smscMainBlockContainer,
+html.puntenoverzicht-dark .smscMainBlockContainer,
+html.puntenoverzicht-dark .smsc-container,
+html.puntenoverzicht-dark .course__block,
+html.puntenoverzicht-dark .course,
+html.puntenoverzicht-dark .folders,
+html.puntenoverzicht-dark .eval_content,
+html.puntenoverzicht-dark .smscToolbar,
+html.puntenoverzicht-dark .toolbar,
+html.puntenoverzicht-dark .smscleftnavcontainer,
+html.puntenoverzicht-dark .side-panel__panel,
+html.puntenoverzicht-dark #modal-content,
+html.puntenoverzicht-dark .modern-message,
+html.puntenoverzicht-dark .nodata_msg,
+html.puntenoverzicht-dark .tabmain,
+html.puntenoverzicht-dark .helper--height--mega {
+  background-color: #1f1f24 !important;
+  color: #e6e6ea !important;
+}
+
+/* ---- Kaarten & blokken op de startpagina ---- */
+html.puntenoverzicht-dark .news__feed__button__content,
+html.puntenoverzicht-dark .postbox_link,
+html.puntenoverzicht-dark .templateselectdiv,
+html.puntenoverzicht-dark .toaster__toast,
+html.puntenoverzicht-dark .notification,
+html.puntenoverzicht-dark .notifs-toaster__toast,
+html.puntenoverzicht-dark .notification__btn {
+  background-color: #26262c !important;
+  color: #e6e6ea !important;
+}
+
+/* ---- Topnavigatie: kleur wordt alleen geinjecteerd als de gebruiker die kiest ---- */
+html.puntenoverzicht-dark .topnav,
+html.puntenoverzicht-dark .topnav__menu,
+html.puntenoverzicht-dark .topnav__menuitem,
+html.puntenoverzicht-dark .topnav__btn {
+  color: #e6e6ea !important;
+}
+
+html.puntenoverzicht-dark .smsc-topnav .topnav__menu-arrow:after {
+  border-color: var(--po-nav, #26262c) transparent !important;
+}
+
+/* ---- Planner & algemene elementen: knoppen, tabbladen, zoekbalk ---- */
+html.puntenoverzicht-dark button:not(.po-grid-btn):not(.po-close),
+html.puntenoverzicht-dark .btn,
+html.puntenoverzicht-dark [class*="tab"],
+html.puntenoverzicht-dark [class*="Tab"],
+html.puntenoverzicht-dark [class*="button"],
+html.puntenoverzicht-dark [class*="Button"],
+html.puntenoverzicht-dark [class*="chip"],
+html.puntenoverzicht-dark [class*="filter"] {
+  background-color: #2b2b31 !important;
+  color: #e6e6ea !important;
+  border-color: #3a3a42 !important;
+}
+
+/* Fallback: inline witte achtergronden worden donker (!important wint van inline) */
+html.puntenoverzicht-dark [style*="background-color: rgb(255"],
+html.puntenoverzicht-dark [style*="background-color: #fff"],
+html.puntenoverzicht-dark [style*="background-color: white"],
+html.puntenoverzicht-dark [style*="background: #fff"],
+html.puntenoverzicht-dark [style*="background: white"] {
+  background-color: #1f1f24 !important;
+  color: #e6e6ea !important;
+}
+
+/* Kalender- en takenblokken in de planner */
+html.puntenoverzicht-dark [class*="calendar"],
+html.puntenoverzicht-dark [class*="Calendar"],
+html.puntenoverzicht-dark [class*="planner"],
+html.puntenoverzicht-dark [class*="Planner"],
+html.puntenoverzicht-dark [class*="todo"],
+html.puntenoverzicht-dark [class*="Todo"],
+html.puntenoverzicht-dark [class*="task"],
+html.puntenoverzicht-dark [class*="Task"] {
+  background-color: #1f1f24 !important;
+  color: #e6e6ea !important;
+}
+
+html.puntenoverzicht-dark [class*="calendar"] [class*="day"],
+html.puntenoverzicht-dark [class*="calendar"] td,
+html.puntenoverzicht-dark [class*="calendar"] th {
+  border-color: #3a3a42 !important;
+}
+
+/* ---- Zijbalk / navigatie ---- */
+html.puntenoverzicht-dark .smsc-column-nav__button,
+html.puntenoverzicht-dark .smscAdminNav_body_linkdivText,
+html.puntenoverzicht-dark .smscAdminNav_body_linkdivTitle,
+html.puntenoverzicht-dark .smsc-tree__item__title,
+html.puntenoverzicht-dark .smscAdminNav_body_linkdivTitle,
+html.puntenoverzicht-dark #smscFrameTitlePanel,
+html.puntenoverzicht-dark .smsc-title--1,
+html.puntenoverzicht-dark .eval_title,
+html.puntenoverzicht-dark .eval_comment {
+  background-color: transparent !important;
+  color: #e6e6ea !important;
+}
+
+/* ---- Tekst & koppen ---- */
+html.puntenoverzicht-dark h1,
+html.puntenoverzicht-dark h2,
+html.puntenoverzicht-dark h3,
+html.puntenoverzicht-dark h4,
+html.puntenoverzicht-dark h5,
+html.puntenoverzicht-dark h6,
+html.puntenoverzicht-dark a,
+html.puntenoverzicht-dark .usersContainerBlockText,
+html.puntenoverzicht-dark .compose_title,
+html.puntenoverzicht-dark .courseEvals .eval_title {
+  color: #e6e6ea !important;
+}
+
+/* ---- Formulieren ---- */
+html.puntenoverzicht-dark input,
+html.puntenoverzicht-dark select,
+html.puntenoverzicht-dark textarea,
+html.puntenoverzicht-dark .searchInputField,
+html.puntenoverzicht-dark #uploadzone,
+html.puntenoverzicht-dark .searchDivResult {
+  background-color: #2b2b31 !important;
+  color: #e6e6ea !important;
+  border-color: #3a3a42 !important;
+}
+
+html.puntenoverzicht-dark input::placeholder,
+html.puntenoverzicht-dark textarea::placeholder {
+  color: #9a9aa2 !important;
+}
+
+/* ---- Tabellen & raster (resultaten/punten) ---- */
+html.puntenoverzicht-dark table,
+html.puntenoverzicht-dark .calendarMainTable,
+html.puntenoverzicht-dark .smsc_cm_body_row_block,
+html.puntenoverzicht-dark .smsc_cm_body_row_block_indien {
+  background-color: #1f1f24 !important;
+  color: #e6e6ea !important;
+}
+
+html.puntenoverzicht-dark td,
+html.puntenoverzicht-dark th {
+  border-color: #3a3a42 !important;
+}
+
+/* ---- Berichten & modals ---- */
+html.puntenoverzicht-dark .smscComposeMessage,
+html.puntenoverzicht-dark #msg_bg,
+html.puntenoverzicht-dark .msg_button,
+html.puntenoverzicht-dark #msgdetail,
+html.puntenoverzicht-dark #tree,
+html.puntenoverzicht-dark #mod_content_center,
+html.puntenoverzicht-dark #modal-content {
+  background-color: #26262c !important;
+  color: #e6e6ea !important;
+}
+
+/* ---- Login-pagina ---- */
+html.puntenoverzicht-dark .login-app__infoblock,
+html.puntenoverzicht-dark .login-app__linkbutton,
+html.puntenoverzicht-dark .login-app__infoblock--title {
+  background-color: #1f1f24 !important;
+  color: #e6e6ea !important;
+}
+
+/* ---- Berichten/chat & agenda ---- */
+html.puntenoverzicht-dark #agenda_main,
+html.puntenoverzicht-dark .eval_grid_graph {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* ---- Scrollbars ---- */
+html.puntenoverzicht-dark ::-webkit-scrollbar {
+  background: #1f1f24;
+}
+html.puntenoverzicht-dark ::-webkit-scrollbar-thumb {
+  background: #3a3a42;
+}
+
+/* ---- Onze eigen overlay & knoppen volgen automatisch mee via CSS-variabelen ---- */
+html.puntenoverzicht-dark {
+  --po-bg: #1f1f24;
+  --po-fg: #e6e6ea;
+  --po-border: #3a3a42;
+  --po-row: #26262c;
+}
