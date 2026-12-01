@@ -42,14 +42,7 @@ html.puntenoverzicht-dark .notification__btn {
   color: #e6e6ea !important;
 }
 
-/* ---- Topnavigatie (instelbare kleur via --po-nav, ook buiten dark mode) ---- */
-html .topnav,
-html .topnav__menu,
-html .topnav__menuitem,
-html .topnav__btn {
-  background-color: var(--po-nav, transparent) !important;
-}
-
+/* ---- Topnavigatie: kleur wordt alleen geinjecteerd als de gebruiker die kiest ---- */
 html.puntenoverzicht-dark .topnav,
 html.puntenoverzicht-dark .topnav__menu,
 html.puntenoverzicht-dark .topnav__menuitem,
