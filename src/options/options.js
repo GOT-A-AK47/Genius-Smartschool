@@ -49,8 +49,6 @@
   }
 
   $("darkMode").addEventListener("change", (e) => save({ darkMode: e.target.checked }));
-  $("showWidget").addEventListener("change", (e) => save({ showWidget: e.target.checked }));
-  $("showAverages").addEventListener("change", (e) => save({ showAverages: e.target.checked }));
   $("showPercent").addEventListener("change", (e) => save({ showPercent: e.target.checked }));
 
   $("navColor").addEventListener("input", (e) => save({ navColor: e.target.value }));

@@ -33,7 +33,7 @@
       border-radius: 6px; background: #2b2b31; color: #e6e6ea;
     }
     input[type="file"] { color: #9a9aa2; font-size: 0.85rem; max-width: 200px; }
-    .switch { position: relative; width: 42px; height: 24px; flex: none; }
+    label.switch { position: relative; width: 42px; height: 24px; flex: none; display: inline-block; margin: 0; cursor: pointer; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
       position: absolute; cursor: pointer; inset: 0;
@@ -64,7 +64,7 @@
     <h2>Thema</h2>
     <div class="row">
       <label>Donkere modus</label>
-      <span class="switch"><input type="checkbox" id="darkMode" /><span class="slider"></span></span>
+      <label class="switch"><input type="checkbox" id="darkMode" /><span class="slider"></span></label>
     </div>
     <div class="row">
       <label>Kleur navigatiebalk <span class="hint">Ook als donkere modus uitstaat.</span></label>
@@ -91,21 +91,6 @@
     <div class="row">
       <label>Profielfoto terugzetten</label>
       <button id="resetProfile" style="padding:5px 12px; border-radius:6px; border:1px solid #3a3a42; background:#2b2b31; color:#e6e6ea; cursor:pointer;">Verwijderen</button>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>Startpagina</h2>
-    <div class="row">
-      <label>
-        Genius-widget tonen
-        <span class="hint">Snelkoppelingen + gemiddelde per vak op je startpagina.</span>
-      </label>
-      <span class="switch"><input type="checkbox" id="showWidget" checked /><span class="slider"></span></span>
-    </div>
-    <div class="row">
-      <label>Gemiddeldes per vak in de widget</label>
-      <span class="switch"><input type="checkbox" id="showAverages" checked /><span class="slider"></span></span>
     </div>
   </div>
 
@@ -150,7 +135,7 @@
     </div>
     <div class="row">
       <label>Percentage naast elke score</label>
-      <span class="switch"><input type="checkbox" id="showPercent" checked /><span class="slider"></span></span>
+      <label class="switch"><input type="checkbox" id="showPercent" checked /><span class="slider"></span></label>
     </div>
   </div>
 

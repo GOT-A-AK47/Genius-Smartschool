@@ -1,29 +1,100 @@
 (() => {
   const CLASS = "puntenoverzicht-dark";
-  const NAV_VARS = ["--po-nav", "--po-nav-fg", "--po-bg-page"];
+  const AUTO_FLAG = "poAutoDark";
+  const DARK_BG = "#1f1f24";
+  const DARK_TEXT = "#e6e6ea";
 
-  function applyDark(enabled) {
-    document.documentElement.classList.toggle(CLASS, !!enabled);
+  // ---- Kleurhulpjes ----
+  function parseColor(str) {
+    const m = str.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+    if (!m) return null;
+    return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+  }
+  function luminance({ r, g, b }) {
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
   }
 
+  // ---- Automatische donkere mode: herkent zelf alle lichte blokken,
+  //      ongeacht de klasse-namen die Smartschool gebruikt ----
+  function autoDarkElement(el) {
+    if (el.closest(".po-backdrop, #puntenoverzicht-container, #genius-home-widget")) return;
+    if (["IMG", "VIDEO", "CANVAS", "PICTURE", "SVG", "IFRAME"].includes(el.tagName)) return;
+
+    const cs = getComputedStyle(el);
+    const bg = parseColor(cs.backgroundColor);
+    if (bg && bg.a > 0.4 && luminance(bg) > 0.82 && el.dataset[AUTO_FLAG + "Bg"] !== "1") {
+      el.dataset[AUTO_FLAG + "Bg"] = "1";
+      el.style.backgroundColor = DARK_BG;
+    }
+    const fg = parseColor(cs.color);
+    if (fg && luminance(fg) < 0.25 && el.dataset[AUTO_FLAG + "Fg"] !== "1") {
+      el.dataset[AUTO_FLAG + "Fg"] = "1";
+      el.style.color = DARK_TEXT;
+    }
+    const bc = parseColor(cs.borderColor);
+    if (bc && luminance(bc) > 0.82 && el.dataset[AUTO_FLAG + "Bd"] !== "1") {
+      el.dataset[AUTO_FLAG + "Bd"] = "1";
+      el.style.borderColor = "#3a3a42";
+    }
+  }
+
+  function autoDarkAll() {
+    if (!document.documentElement.classList.contains(CLASS)) return;
+    autoDarkElement(document.body);
+    for (const el of document.body.querySelectorAll("*")) autoDarkElement(el);
+  }
+
+  let scheduled = false;
+  function scheduleAutoDark() {
+    if (scheduled) return;
+    scheduled = true;
+    setTimeout(() => {
+      scheduled = false;
+      autoDarkAll();
+    }, 300);
+  }
+
+  function undoAutoDark() {
+    for (const el of document.querySelectorAll(`[data-${AUTO_FLAG.toLowerCase()}bg], [data-${AUTO_FLAG.toLowerCase()}fg], [data-${AUTO_FLAG.toLowerCase()}bd]`)) {
+      el.style.backgroundColor = "";
+      el.style.color = "";
+      el.style.borderColor = "";
+      delete el.dataset[AUTO_FLAG + "Bg"];
+      delete el.dataset[AUTO_FLAG + "Fg"];
+      delete el.dataset[AUTO_FLAG + "Bd"];
+    }
+  }
+
+  function applyDark(enabled) {
+    const root = document.documentElement;
+    root.classList.toggle(CLASS, !!enabled);
+    if (enabled) {
+      autoDarkAll();
+    } else {
+      undoAutoDark();
+    }
+  }
+
+  // ---- Navigatiebalkleur & achtergrond ----
   function applyColors({ navColor, bgColor }) {
     const root = document.documentElement;
     if (navColor) root.style.setProperty("--po-nav", navColor);
     if (bgColor) root.style.setProperty("--po-bg-page", bgColor);
-    document.body.style.setProperty("background-color", bgColor, "important");
+    if (bgColor && document.body) document.body.style.setProperty("background-color", bgColor, "important");
   }
 
+  // ---- Profielfoto ----
   function applyProfileImage(dataUrl) {
-    if (!dataUrl) return;
+    if (!dataUrl || !document.body) return;
     const apply = () => {
       for (const img of document.querySelectorAll("img")) {
         const src = img.getAttribute("src") || "";
         const alt = (img.getAttribute("alt") || "").toLowerCase();
-        const cls = img.className || "";
+        const cls = typeof img.className === "string" ? img.className : "";
         const isAvatar =
           /avatar|profiel|profile|user/i.test(src) ||
           alt.includes("profiel") || alt.includes("avatar") ||
-          typeof cls === "string" && /avatar|profiel/i.test(cls);
+          /avatar|profiel/i.test(cls);
         if (isAvatar && img.dataset.poReplaced !== "1") {
           img.dataset.poReplaced = "1";
           img.dataset.poOriginal = src;
@@ -36,18 +107,24 @@
     new MutationObserver(apply).observe(document.body, { childList: true, subtree: true });
   }
 
+  // ---- Start ----
   chrome.storage.local.get({
     darkMode: false,
     navColor: "#26262c",
     bgColor: "#17171a",
     profileImage: null,
   }).then((settings) => {
-    if (document.documentElement) applyDark(settings.darkMode);
+    applyDark(settings.darkMode);
     applyColors(settings);
     applyProfileImage(settings.profileImage);
+    if (settings.darkMode && document.body) {
+      const mo = new MutationObserver(scheduleAutoDark);
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
   });
 
   chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local") return;
     if (changes.darkMode) applyDark(changes.darkMode.newValue);
     if (changes.navColor || changes.bgColor) {
       chrome.storage.local.get({ navColor: "#26262c", bgColor: "#17171a" })

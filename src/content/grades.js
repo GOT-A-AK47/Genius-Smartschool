@@ -43,11 +43,11 @@
     const s = parseScore(cell.textContent);
     if (!s) return;
     cell.dataset.poPct = "1";
+    cell.style.color = colorFor(s.num / s.den);
+    cell.style.fontWeight = "bold";
     const span = document.createElement("span");
     span.className = PCT_CLASS;
     span.textContent = " (" + pct(s.num, s.den) + ")";
-    span.style.color = colorFor(s.num / s.den);
-    span.style.fontWeight = "bold";
     cell.appendChild(span);
   }
 
@@ -81,7 +81,6 @@
     const title = document.createElement("div");
     title.className = "eval_title titleOnly";
     title.textContent = "  Totaal: " + pct(num, den);
-    title.style.color = colorFor(num / den);
     title.style.fontWeight = "bold";
     info.appendChild(title);
     data.appendChild(info);
@@ -114,7 +113,6 @@
       cell.className = "course_eval_cell";
       cell.textContent = pct(num, den);
       cell.style.fontWeight = "bold";
-      cell.style.color = colorFor(num / den);
       row.appendChild(cell);
     }
   }

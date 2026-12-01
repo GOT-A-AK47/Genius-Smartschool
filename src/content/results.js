@@ -64,7 +64,6 @@
     const td = el("td", "po-total");
     if (den > 0) {
       td.textContent = pct(num, den);
-      td.style.color = colorFor(num / den);
     }
     return td;
   }
@@ -86,10 +85,9 @@
         const td = el("td", "po-cell");
         td.textContent = desc || "–";
         if (item.name) td.title = item.name;
-        const color = item.graphic && item.graphic.color;
-        if (color) td.dataset.color = color;
-        tr.appendChild(td);
         const s = parseScore(desc);
+        if (s) td.style.color = colorFor(s.num / s.den);
+        tr.appendChild(td);
         if (s) {
           num += s.num;
           den += s.den;
