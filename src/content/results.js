@@ -368,7 +368,12 @@
     const btn = el("button", "po-grid-btn");
     btn.id = BTN_ID;
     btn.type = "button";
-    btn.appendChild(el("span", "po-grid-btn-label", "Grid"));
+    btn.title = "PuntenOverzicht grid openen";
+    const icon = document.createElement("img");
+    icon.src = chrome.runtime.getURL("icons/icon_128.png");
+    icon.width = 24;
+    icon.height = 24;
+    btn.appendChild(icon);
     btn.addEventListener("click", openGrid);
     host.appendChild(btn);
   }

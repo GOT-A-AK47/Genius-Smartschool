@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PuntenOverzicht",
   "short_name": "PuntenOverzicht",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Grid-overzicht, totalen en cijfertrends van je resultaten op Smartschool. Onafhankelijk, 100% lokaal, geen tracking.",
   "permissions": [
     "storage"
@@ -54,6 +54,16 @@
         "src/content/theme.css"
       ],
       "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon_128.png"
+      ],
+      "matches": [
+        "https://*.smartschool.be/*"
+      ]
     }
   ]
 }

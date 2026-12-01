@@ -17,17 +17,18 @@
   // ---- Automatische donkere mode: herkent zelf alle lichte blokken,
   //      ongeacht de klasse-namen die Smartschool gebruikt ----
   function autoDarkElement(el) {
-    if (el.closest(".po-backdrop, #puntenoverzicht-container, #genius-home-widget")) return;
+    if (el.closest(".po-backdrop, #puntenoverzicht-container, #genius-home-widget, .topnav")) return;
     if (["IMG", "VIDEO", "CANVAS", "PICTURE", "SVG", "IFRAME"].includes(el.tagName)) return;
 
     const cs = getComputedStyle(el);
     const bg = parseColor(cs.backgroundColor);
-    if (bg && bg.a > 0.4 && luminance(bg) > 0.82 && el.dataset[AUTO_FLAG + "Bg"] !== "1") {
+    const saturated = bg && (Math.max(bg.r, bg.g, bg.b) - Math.min(bg.r, bg.g, bg.b)) > 40;
+    if (bg && bg.a > 0.4 && !saturated && luminance(bg) > 0.82 && el.dataset[AUTO_FLAG + "Bg"] !== "1") {
       el.dataset[AUTO_FLAG + "Bg"] = "1";
       el.style.backgroundColor = DARK_BG;
     }
-    const fg = parseColor(cs.color);
-    if (fg && luminance(fg) < 0.25 && el.dataset[AUTO_FLAG + "Fg"] !== "1") {
+    const fgSat = fg && (Math.max(fg.r, fg.g, fg.b) - Math.min(fg.r, fg.g, fg.b)) > 40;
+    if (fg && !fgSat && luminance(fg) < 0.25 && el.dataset[AUTO_FLAG + "Fg"] !== "1") {
       el.dataset[AUTO_FLAG + "Fg"] = "1";
       el.style.color = DARK_TEXT;
     }
@@ -76,11 +77,16 @@
   }
 
   // ---- Navigatiebalkleur & achtergrond ----
-  function applyColors({ navColor, bgColor }) {
+  function applyColors({ navColor, bgColor }, darkMode) {
     const root = document.documentElement;
     if (navColor) root.style.setProperty("--po-nav", navColor);
     if (bgColor) root.style.setProperty("--po-bg-page", bgColor);
-    if (bgColor && document.body) document.body.style.setProperty("background-color", bgColor, "important");
+    if (!document.body) return;
+    if (darkMode) {
+      document.body.style.setProperty("background-color", bgColor, "important");
+    } else {
+      document.body.style.removeProperty("background-color");
+    }
   }
 
   // ---- Profielfoto ----
@@ -115,7 +121,7 @@
     profileImage: null,
   }).then((settings) => {
     applyDark(settings.darkMode);
-    applyColors(settings);
+    applyColors(settings, settings.darkMode);
     applyProfileImage(settings.profileImage);
     if (settings.darkMode && document.body) {
       const mo = new MutationObserver(scheduleAutoDark);
@@ -125,10 +131,14 @@
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
-    if (changes.darkMode) applyDark(changes.darkMode.newValue);
+    if (changes.darkMode) {
+      applyDark(changes.darkMode.newValue);
+      chrome.storage.local.get({ navColor: "#26262c", bgColor: "#17171a", darkMode: changes.darkMode.newValue })
+        .then((s) => applyColors(s, s.darkMode));
+    }
     if (changes.navColor || changes.bgColor) {
-      chrome.storage.local.get({ navColor: "#26262c", bgColor: "#17171a" })
-        .then(applyColors);
+      chrome.storage.local.get({ navColor: "#26262c", bgColor: "#17171a", darkMode: false })
+        .then((s) => applyColors(s, s.darkMode));
     }
     if (changes.profileImage) applyProfileImage(changes.profileImage.newValue);
   });
