@@ -45,21 +45,6 @@
     },
     {
       "matches": [
-        "https://*.smartschool.be/",
-        "https://*.smartschool.be/?*",
-        "https://*.smartschool.be/index.php*"
-      ],
-      "js": [
-        "src/content/homepage.js"
-      ],
-      "css": [
-        "src/content/home.css",
-        "src/content/theme.css"
-      ],
-      "run_at": "document_end"
-    },
-    {
-      "matches": [
         "https://*.smartschool.be/*"
       ],
       "js": [
