@@ -271,17 +271,30 @@
   async function openGrid() {
     const settings = await chrome.storage.sync.get({ lowThreshold: 0.5 });
     const threshold = settings.lowThreshold;
-    const container = document.getElementById(CONTAINER_ID);
-    if (container) container.remove();
+    const existing = document.querySelector(".po-backdrop");
+    if (existing) existing.remove();
 
+    const backdrop = el("div", "po-backdrop");
     const modal = el("div");
     modal.id = CONTAINER_ID;
     modal.appendChild(el("div", "po-title", "PuntenOverzicht"));
 
     const loading = el("div", "po-loading", "Resultaten laden…");
     modal.appendChild(loading);
-    const main = document.getElementById("smscMain") || document.body;
-    main.prepend(modal);
+    backdrop.appendChild(modal);
+    document.body.appendChild(backdrop);
+
+    const closeModal = () => {
+      backdrop.remove();
+      document.removeEventListener("keydown", escHandler);
+    };
+    const escHandler = (e) => {
+      if (e.key === "Escape") closeModal();
+    };
+    document.addEventListener("keydown", escHandler);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
 
     try {
       const periods = buildData(await fetchEvaluations());
@@ -313,7 +326,7 @@
       modal.appendChild(gridWrap);
 
       const close = el("button", "po-close", "Sluiten");
-      close.addEventListener("click", () => modal.remove());
+      close.addEventListener("click", closeModal);
       modal.appendChild(close);
 
       modal.appendChild(

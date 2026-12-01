@@ -1,10 +1,25 @@
+.po-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483000;
+}
+
 #puntenoverzicht-container {
+  position: relative;
   background: var(--po-bg, #ffffff);
   color: var(--po-fg, #262626);
   border: 1px solid var(--po-border, #d9d9d9);
   border-radius: 8px;
   padding: 16px;
-  margin: 0 0 16px 0;
+  margin: 0;
+  width: min(92vw, 900px);
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
   font-family: inherit;
 }
 
