@@ -1,4 +1,4 @@
-# Genius Smartschool
+# OutSmart
 
 Een onafhankelijke, privacy-first browserextensie die Smartschool handiger maakt voor leerlingen.
 
@@ -10,7 +10,6 @@ Een onafhankelijke, privacy-first browserextensie die Smartschool handiger maakt
 - **Cijfertrend**: grafiek per vak met al je scores chronologisch, gemiddeldenlijn en schoolkleuren.
 - **Puntentotalen**: automatische totalen bij je punten in de Grades-pagina (grid- en lijstweergave).
 - **Percentage naast elke score** in de puntenlijst.
-- **Genius-widget op de startpagina**: snelkoppelingen + gemiddelde per vak (aan/uit te zetten).
 - **Schoolkleuren**: groen/geel/rood volgens zelf in te stellen drempels en kleuren.
 - **Donkere modus**: echte donkere thema's per element (geen kleurinverter).
 - **Aanpasbaar uiterlijk**: navigatiebalkleur, achtergrondkleur en eigen profielfoto.
@@ -41,7 +40,6 @@ Een onafhankelijke, privacy-first browserextensie die Smartschool handiger maakt
 manifest.json            Manifest V3
 src/content/results.js  Grid-overlay + totalen + trendgrafiek op Resultaten
 src/content/grades.js    Totalen + percentages op Grades
-src/content/homepage.js  Genius-widget op de startpagina
 src/content/theme.js/.css  Donkere modus + kleuren + profielfoto
 src/options/             Instellingenmenu
 ```

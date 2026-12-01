@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "PuntenOverzicht",
-  "short_name": "PuntenOverzicht",
+  "name": "OutSmart",
+  "short_name": "OutSmart",
   "version": "1.5.1",
   "description": "Grid-overzicht, totalen en cijfertrends van je resultaten op Smartschool. Onafhankelijk, 100% lokaal, geen tracking.",
   "permissions": [
@@ -13,7 +13,7 @@
   },
   "action": {
     "default_popup": "src/options/options.html",
-    "default_title": "PuntenOverzicht"
+    "default_title": "OutSmart"
   },
   "icons": {
     "16": "icons/icon_16.png",

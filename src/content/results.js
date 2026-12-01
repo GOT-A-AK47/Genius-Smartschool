@@ -298,7 +298,7 @@
     const backdrop = el("div", "po-backdrop");
     const modal = el("div");
     modal.id = CONTAINER_ID;
-    modal.appendChild(el("div", "po-title", "PuntenOverzicht"));
+    modal.appendChild(el("div", "po-title", "OutSmart"));
 
     const loading = el("div", "po-loading", "Resultaten laden…");
     modal.appendChild(loading);
@@ -368,7 +368,7 @@
     const btn = el("button", "po-grid-btn");
     btn.id = BTN_ID;
     btn.type = "button";
-    btn.title = "PuntenOverzicht grid openen";
+    btn.title = "OutSmart grid openen";
     const icon = document.createElement("img");
     icon.src = chrome.runtime.getURL("icons/icon_128.png");
     icon.width = 24;
