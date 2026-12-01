@@ -104,7 +104,7 @@ html.puntenoverzicht-dark textarea::placeholder {
 html.puntenoverzicht-dark table,
 html.puntenoverzicht-dark .calendarMainTable,
 html.puntenoverzicht-dark .smsc_cm_body_row_block,
-html.puntenoverzicht-hidden .smsc_cm_body_row_block_indien {
+html.puntenoverzicht-dark .smsc_cm_body_row_block_indien {
   background-color: #1f1f24 !important;
   color: #e6e6ea !important;
 }
