@@ -85,8 +85,15 @@
         const td = el("td", "po-cell");
         td.textContent = desc || "–";
         if (item.name) td.title = item.name;
-        const s = parseScore(desc);
-        if (s) td.style.color = colorFor(s.num / s.den);
+        // Use Smartschool's own color (graphic.color) via its own CSS classes;
+        // fall back to our thresholds when the site gives no color.
+        const siteColor = item.graphic && item.graphic.color;
+        if (siteColor) {
+          td.classList.add("c-" + siteColor + "-combo--300");
+        } else {
+          const s = parseScore(desc);
+          if (s) td.style.color = colorFor(s.num / s.den);
+        }
         tr.appendChild(td);
         if (s) {
           num += s.num;

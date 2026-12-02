@@ -20,23 +20,7 @@
     return colorSettings.cRed;
   }
 
-  function loadColors() {
-    return chrome.storage.local.get({
-      greenAt: 68,
-      yellowAt: 50,
-      cGreen: "#2e7d32",
-      cYellow: "#f9a825",
-      cRed: "#d32f2f",
-    }).then((s) => {
-      colorSettings = {
-        greenAt: s.greenAt / 100,
-        yellowAt: s.yellowAt / 100,
-        cGreen: s.cGreen,
-        cYellow: s.cYellow,
-        cRed: s.cRed,
-      };
-    });
-  }
+
 
   function addPercentToCell(cell, threshold) {
     if (!cell || cell.dataset.poPct === "1") return;
@@ -125,7 +109,7 @@
   function run() {
     const main = document.getElementById("smscMain");
     if (!main) return;
-    loadColors().then(() => chrome.storage.local.get({ showPercent: true, lowThreshold: 0.5 })).then((settings) => {
+    chrome.storage.local.get({ showPercent: true }).then((settings) => {
       if (settings.showPercent) {
         for (const cell of main.querySelectorAll(".evalpoint")) {
           addPercentToCell(cell, settings.lowThreshold);

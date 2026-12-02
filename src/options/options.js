@@ -4,15 +4,9 @@
     darkMode: false,
     navColor: "#26262c",
     bgColor: "#17171a",
-    lowThreshold: 0.5,
     showWidget: true,
     showAverages: true,
     showPercent: true,
-    greenAt: 68,
-    yellowAt: 50,
-    cGreen: "#2e7d32",
-    cYellow: "#f9a825",
-    cRed: "#d32f2f",
   };
   let profileImage = null;
   let statusTimer = null;
@@ -53,21 +47,6 @@
 
   $("navColor").addEventListener("input", (e) => save({ navColor: e.target.value }));
   $("bgColor").addEventListener("input", (e) => save({ bgColor: e.target.value }));
-
-  for (const id of ["greenAt", "yellowAt"]) {
-    $(id).addEventListener("change", (e) => {
-      const v = parseFloat(e.target.value);
-      if (isFinite(v) && v >= 0 && v <= 100) save({ [id]: v });
-    });
-  }
-  for (const id of ["cGreen", "cYellow", "cRed"]) {
-    $(id).addEventListener("input", (e) => save({ [id]: e.target.value }));
-  }
-
-  $("lowThreshold").addEventListener("change", (e) => {
-    const v = parseFloat(e.target.value);
-    if (isFinite(v) && v >= 0 && v <= 1) save({ lowThreshold: v });
-  });
 
   $("profileImage").addEventListener("change", (e) => {
     const file = e.target.files && e.target.files[0];

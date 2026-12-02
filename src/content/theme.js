@@ -16,6 +16,15 @@
 
   // ---- Automatic dark mode: detects all light blocks on its own,
   //      regardless of the class names Smartschool uses ----
+  function hasLightBackground(el) {
+    let node = el;
+    for (let i = 0; node && i < 10; i++, node = node.parentElement) {
+      const c = parseColor(getComputedStyle(node).backgroundColor);
+      if (c && c.a > 0.4 && luminance(c) > 0.82) return true;
+    }
+    return false;
+  }
+
   function autoDarkElement(el) {
     if (el.closest(".po-backdrop, #puntenoverzicht-container, #genius-home-widget")) return;
     if (["IMG", "VIDEO", "CANVAS", "PICTURE", "SVG", "IFRAME"].includes(el.tagName)) return;
@@ -29,7 +38,7 @@
     }
     const fg = parseColor(cs.color);
     const fgSat = fg && (Math.max(fg.r, fg.g, fg.b) - Math.min(fg.r, fg.g, fg.b)) > 40;
-    if (fg && !fgSat && luminance(fg) < 0.25 && el.dataset[AUTO_FLAG + "Fg"] !== "1") {
+    if (fg && !fgSat && luminance(fg) < 0.25 && !hasLightBackground(el) && el.dataset[AUTO_FLAG + "Fg"] !== "1") {
       el.dataset[AUTO_FLAG + "Fg"] = "1";
       el.style.color = DARK_TEXT;
     }
@@ -99,7 +108,7 @@
     if (navStyleEl) { navStyleEl.remove(); navStyleEl = null; }
     if (navColor && darkMode) {
       navStyleEl = document.createElement("style");
-      navStyleEl.textContent = `.topnav, .topnav__menu, .topnav__menuitem, .topnav__btn { background-color: ${navColor} !important; }`;
+      navStyleEl.textContent = `.topnav, .topnav__menu, .topnav__menuitem, .topnav__btn, button:not([class*="po-"]), [class*="button"]:not([class*="po-"]), [class*="Button"]:not([class*="po-"]) { background-color: ${navColor} !important; color: #e6e6ea !important; }`;
       (document.head || document.documentElement).appendChild(navStyleEl);
     }
     if (bgColor && darkMode) root.style.setProperty("--po-bg-page", bgColor);
@@ -138,7 +147,7 @@
   // ---- Startup ----
   chrome.storage.local.get({
     darkMode: false,
-    navColor: "",
+    navColor: "#26262c",
     bgColor: "#17171a",
     profileImage: null,
   }).then((settings) => {
@@ -155,11 +164,11 @@
     if (area !== "local") return;
     if (changes.darkMode) {
       applyDark(changes.darkMode.newValue);
-      chrome.storage.local.get({ navColor: "", bgColor: "#17171a", darkMode: changes.darkMode.newValue })
+      chrome.storage.local.get({ navColor: "#26262c", bgColor: "#17171a", darkMode: changes.darkMode.newValue })
         .then((s) => applyColors(s, s.darkMode));
     }
     if (changes.navColor || changes.bgColor) {
-      chrome.storage.local.get({ navColor: "", bgColor: "#17171a", darkMode: false })
+      chrome.storage.local.get({ navColor: "#26262c", bgColor: "#17171a", darkMode: false })
         .then((s) => applyColors(s, s.darkMode));
     }
     if (changes.profileImage) applyProfileImage(changes.profileImage.newValue);
