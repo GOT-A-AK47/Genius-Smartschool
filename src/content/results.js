@@ -87,17 +87,17 @@
         if (item.name) td.title = item.name;
         // Use Smartschool's own color (graphic.color) via its own CSS classes;
         // fall back to our thresholds when the site gives no color.
+        const score = parseScore(desc);
         const siteColor = item.graphic && item.graphic.color;
         if (siteColor) {
           td.classList.add("c-" + siteColor + "-combo--300");
-        } else {
-          const s = parseScore(desc);
-          if (s) td.style.color = colorFor(s.num / s.den);
+        } else if (score) {
+          td.style.color = colorFor(score.num / score.den);
         }
         tr.appendChild(td);
-        if (s) {
-          num += s.num;
-          den += s.den;
+        if (score) {
+          num += score.num;
+          den += score.den;
         }
       }
       for (let i = items.length; i < longest; i++) tr.appendChild(el("td", "po-cell"));
