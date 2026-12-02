@@ -42,6 +42,23 @@ html.puntenoverzicht-dark .notification__btn {
   color: #e6e6ea !important;
 }
 
+/* ---- Zijbalken (Resultaten/Grades linker kolom): volledige background overschrijven, ook gradients ---- */
+html.puntenoverzicht-dark .sidebar-results,
+html.puntenoverzicht-dark .sidebar-results > *,
+html.puntenoverzicht-dark .smscleftnavcontainer,
+html.puntenoverzicht-dark .smsc-leftnav,
+html.puntenoverzicht-dark [class*="sidebar"] {
+  background: #1f1f24 !important;
+  color: #e6e6ea !important;
+}
+
+html.puntenoverzicht-dark .sidebar-results a,
+html.puntenoverzicht-dark .sidebar-results button,
+html.puntenoverzicht-dark [class*="sidebar"] a,
+html.puntenoverzicht-dark [class*="sidebar"] button {
+  color: #e6e6ea !important;
+}
+
 /* ---- Topnavigatie: kleur wordt alleen geinjecteerd als de gebruiker die kiest ---- */
 html.puntenoverzicht-dark .topnav,
 html.puntenoverzicht-dark .topnav__menu,

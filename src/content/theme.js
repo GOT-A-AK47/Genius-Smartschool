@@ -37,6 +37,18 @@
       el.dataset[AUTO_FLAG + "Bd"] = "1";
       el.style.borderColor = "#3a3a42";
     }
+    // Lichte gradients (bv. linear-gradient(white, #f5f5f5)) worden donker
+    const img = cs.backgroundImage;
+    if (img && img.includes("gradient") && el.dataset[AUTO_FLAG + "Gr"] !== "1") {
+      const m = img.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/);
+      if (m) {
+        const g = { r: +m[1], g_: +m[2], b: +m[3] };
+        if ((0.2126 * g.r + 0.7152 * g.g_ + 0.0722 * g.b) / 255 > 0.7) {
+          el.dataset[AUTO_FLAG + "Gr"] = "1";
+          el.style.backgroundImage = "none";
+        }
+      }
+    }
   }
 
   function autoDarkAll() {
@@ -56,10 +68,11 @@
   }
 
   function undoAutoDark() {
-    for (const el of document.querySelectorAll("[data-po-auto-dark-bg], [data-po-auto-dark-fg], [data-po-auto-dark-bd]")) {
+    for (const el of document.querySelectorAll("[data-po-auto-dark-bg], [data-po-auto-dark-fg], [data-po-auto-dark-bd], [data-po-auto-dark-gr]")) {
       el.style.backgroundColor = "";
       el.style.color = "";
       el.style.borderColor = "";
+      el.style.backgroundImage = "";
       delete el.dataset[AUTO_FLAG + "Bg"];
       delete el.dataset[AUTO_FLAG + "Fg"];
       delete el.dataset[AUTO_FLAG + "Bd"];
