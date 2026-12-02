@@ -42,6 +42,38 @@ html.puntenoverzicht-dark .notification__btn {
   color: #e6e6ea !important;
 }
 
+/* ---- Side panels (selected message / detail view): override the full background ---- */
+html.puntenoverzicht-dark .side-panel__panel,
+html.puntenoverzicht-dark [class*="side-panel"],
+html.puntenoverzicht-dark [class*="SidePanel"],
+html.puntenoverzicht-dark [class*="detail"],
+html.puntenoverzicht-dark [class*="Detail"] {
+  background: #1f1f24 !important;
+  color: #e6e6ea !important;
+}
+
+html.puntenoverzicht-dark [class*="side-panel"] a,
+html.puntenoverzicht-dark [class*="side-panel"] button,
+html.puntenoverzicht-dark [class*="Detail"] a,
+html.puntenoverzicht-dark [class*="Detail"] button {
+  color: #e6e6ea !important;
+}
+
+/* ---- Our own UI in dark mode (grid button, dropdowns, options) ---- */
+html.puntenoverzicht-dark .po-grid-btn,
+html.puntenoverzicht-dark .po-select,
+html.puntenoverzicht-dark .po-close,
+html.puntenoverzicht-dark option {
+  background-color: #2b2b31 !important;
+  color: #e6e6ea !important;
+  border-color: #3a3a42 !important;
+}
+
+html.puntenoverzicht-dark .po-select option {
+  background-color: #2b2b31;
+  color: #e6e6ea;
+}
+
 /* ---- Sidebars (Results/Grades left column): override the full background, including gradients ---- */
 html.puntenoverzicht-dark .sidebar-results,
 html.puntenoverzicht-dark .sidebar-results > *,
@@ -214,4 +246,9 @@ html.puntenoverzicht-dark {
   --po-fg: #e6e6ea;
   --po-border: #3a3a42;
   --po-row: #26262c;
+}
+
+/* Native dropdowns render dark (arrow, popup list) */
+html.puntenoverzicht-dark select {
+  color-scheme: dark;
 }
