@@ -1,49 +1,49 @@
 # OutSmart
 
-Een onafhankelijke, privacy-first browserextensie die Smartschool handiger maakt voor leerlingen.
+An independent, privacy-first browser extension that makes Smartschool more useful for students.
 
-> **Niet-officieel.** Deze extensie is niet gemaakt door, verbonden met of ondersteund door Smartschool of Cegeka. Bedoeld voor gebruik op privé-toestellen.
+> **Unofficial.** This extension is not made by, affiliated with, or endorsed by Smartschool or Cegeka. Intended for use on personal devices.
 
 ## Features
 
-- **Resultaten-grid**: een knop (met logo) op de Resultaten-pagina opent een overlay met percentages per vak per periode, totaalrijen en een samenvattingsweergave van alle periodes.
-- **Cijfertrend**: grafiek per vak met al je scores chronologisch, gemiddeldenlijn en schoolkleuren.
-- **Puntentotalen**: automatische totalen bij je punten in de Grades-pagina (grid- en lijstweergave).
-- **Percentage naast elke score**, in de schoolkleuren.
-- **Schoolkleuren**: groen/geel/rood volgens zelf in te stellen drempels en kleuren.
-- **Donkere modus**: echte donkere thema's per element, incl. automatische herkenning van licht gebleven blokken.
-- **Aanpasbaar uiterlijk**: navigatiebalkleur, achtergrondkleur en eigen profielfoto.
+- **Results grid**: a button (with logo) on the Results page opens an overlay with percentages per course per period, total rows, and a summary view of all periods.
+- **Score trends**: a chart per course with all your scores in chronological order, an average line, and school colors.
+- **Grade totals**: automatic totals for your grades on the Grades page (both grid and list view).
+- **Percentage next to every score**, in the school colors.
+- **School colors**: green/yellow/red based on configurable thresholds and colors.
+- **Dark mode**: a real per-element dark theme, including automatic detection of blocks that stayed light.
+- **Customizable appearance**: navigation bar color, page background color, and your own profile picture.
 
 ## Privacy
 
-- **100% lokaal.** Alle verwerking gebeurt in de browser op het eigen toestel.
-- **Geen externe requests** behalve de Smartschool-pagina's zelf; resultaten worden opgehaald via dezelfde interne API die de Resultaten-pagina gebruikt, met de bestaande sessie.
-- **Geen tracking, geen analytics, geen accounts, geen dataverzameling.**
+- **100% local.** All processing happens in the browser on your own device.
+- **No external requests** other than the Smartschool pages themselves; results are fetched through the same internal API the Results page uses, with your existing session.
+- **No tracking, no analytics, no accounts, no data collection.**
 
-## Installeren (testen in developer mode)
+## Installing (testing in developer mode)
 
 1. Open `chrome://extensions` in Chrome.
-2. Zet "Developer mode" (rechtsboven) aan.
-3. Klik "Load unpacked" en kies de map met `manifest.json`.
-4. Ga naar je Smartschool-Resultaten-pagina en klik op het OutSmart-logo.
+2. Enable "Developer mode" (top right).
+3. Click "Load unpacked" and select the folder containing `manifest.json`.
+4. Go to your Smartschool Results page and click the OutSmart logo.
 
-## Publiceren naar de Chrome Web Store
+## Publishing to the Chrome Web Store
 
-1. Maak een zip van de extensiemap (selecteer de bestanden, niet de bovenliggende map).
-2. Registreer als [Chrome Web Store-ontwikkelaar](https://chrome.google.com/webstore/devconsole) (eenmalige fee $5).
-3. Upload de zip, vul de beschrijving in en voeg de verplichte privacyverklaring toe (er worden geen gebruikersgegevens verzameld).
-4. Verstuur voor review; goedkeuring duurt doorgaans enkele dagen.
+1. Zip the extension folder (select the files, not the parent folder around them).
+2. Register as a [Chrome Web Store developer](https://chrome.google.com/webstore/devconsole) (one-time $5 fee).
+3. Upload the zip, fill in the listing, and add the required privacy disclosure (no user data is collected).
+4. Submit for review; approval usually takes a few days.
 
-## Structuur
+## Structure
 
 ```
 manifest.json            Manifest V3
-src/content/results.js   Grid-overlay + totalen + trendgrafiek op Resultaten
-src/content/grades.js     Totalen + percentages op Grades
-src/content/theme.js/.css Donkere modus + kleuren + profielfoto
-src/options/              Instellingenmenu
+src/content/results.js   Grid overlay + totals + trend chart on Results
+src/content/grades.js    Totals + percentages on Grades
+src/content/theme.js/.css  Dark mode + colors + profile picture
+src/options/             Settings menu (Dutch UI)
 ```
 
-## Licentie
+## License
 
 MIT

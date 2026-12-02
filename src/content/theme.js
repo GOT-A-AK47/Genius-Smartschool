@@ -4,7 +4,7 @@
   const DARK_BG = "#1f1f24";
   const DARK_TEXT = "#e6e6ea";
 
-  // ---- Kleurhulpjes ----
+  // ---- Color helpers ----
   function parseColor(str) {
     const m = str.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
     if (!m) return null;
@@ -14,8 +14,8 @@
     return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
   }
 
-  // ---- Automatische donkere mode: herkent zelf alle lichte blokken,
-  //      ongeacht de klasse-namen die Smartschool gebruikt ----
+  // ---- Automatic dark mode: detects all light blocks on its own,
+  //      regardless of the class names Smartschool uses ----
   function autoDarkElement(el) {
     if (el.closest(".po-backdrop, #puntenoverzicht-container, #genius-home-widget")) return;
     if (["IMG", "VIDEO", "CANVAS", "PICTURE", "SVG", "IFRAME"].includes(el.tagName)) return;
@@ -37,7 +37,7 @@
       el.dataset[AUTO_FLAG + "Bd"] = "1";
       el.style.borderColor = "#3a3a42";
     }
-    // Lichte gradients (bv. linear-gradient(white, #f5f5f5)) worden donker
+    // Light gradients (e.g. linear-gradient(white, #f5f5f5)) become dark
     const img = cs.backgroundImage;
     if (img && img.includes("gradient") && el.dataset[AUTO_FLAG + "Gr"] !== "1") {
       const m = img.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/);
@@ -89,7 +89,7 @@
     }
   }
 
-  // ---- Navigatiebalkleur & achtergrond ----
+  // ---- Nav bar color & background ----
   let navStyleEl = null;
   function applyColors({ navColor, bgColor }, darkMode) {
     const root = document.documentElement;
@@ -109,7 +109,7 @@
     }
   }
 
-  // ---- Profielfoto ----
+  // ---- Profile picture ----
   function applyProfileImage(dataUrl) {
     if (!dataUrl || !document.body) return;
     const apply = () => {
@@ -133,7 +133,7 @@
     new MutationObserver(apply).observe(document.body, { childList: true, subtree: true });
   }
 
-  // ---- Start ----
+  // ---- Startup ----
   chrome.storage.local.get({
     darkMode: false,
     navColor: "",
