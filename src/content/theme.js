@@ -27,6 +27,7 @@
       el.dataset[AUTO_FLAG + "Bg"] = "1";
       el.style.backgroundColor = DARK_BG;
     }
+    const fg = parseColor(cs.color);
     const fgSat = fg && (Math.max(fg.r, fg.g, fg.b) - Math.min(fg.r, fg.g, fg.b)) > 40;
     if (fg && !fgSat && luminance(fg) < 0.25 && el.dataset[AUTO_FLAG + "Fg"] !== "1") {
       el.dataset[AUTO_FLAG + "Fg"] = "1";
@@ -53,6 +54,7 @@
 
   function autoDarkAll() {
     if (!document.documentElement.classList.contains(CLASS)) return;
+    if (!document.body) return;
     autoDarkElement(document.body);
     for (const el of document.body.querySelectorAll("*")) autoDarkElement(el);
   }
@@ -98,7 +100,7 @@
     if (navColor && darkMode) {
       navStyleEl = document.createElement("style");
       navStyleEl.textContent = `.topnav, .topnav__menu, .topnav__menuitem, .topnav__btn { background-color: ${navColor} !important; }`;
-      document.head.appendChild(navStyleEl);
+      (document.head || document.documentElement).appendChild(navStyleEl);
     }
     if (bgColor && darkMode) root.style.setProperty("--po-bg-page", bgColor);
     if (!document.body) return;
