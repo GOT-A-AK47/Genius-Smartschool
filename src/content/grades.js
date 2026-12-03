@@ -101,11 +101,6 @@
     }
   }
 
-  let showPercent = true;
-  chrome.storage.local.get({ showPercent: true, lowThreshold: 0.5 }).then((settings) => {
-    showPercent = settings.showPercent;
-  });
-
   function run() {
     const main = document.getElementById("smscMain");
     if (!main) return;

@@ -8,7 +8,7 @@
   z-index: 2147483000;
 }
 
-#puntenoverzicht-container {
+#outsmart-container {
   position: relative;
   background: var(--po-bg, #ffffff);
   color: var(--po-fg, #262626);

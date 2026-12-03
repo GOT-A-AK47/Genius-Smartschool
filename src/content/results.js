@@ -1,210 +1,153 @@
 (() => {
-  const BTN_ID = "puntenoverzicht-grid-btn";
-  const CONTAINER_ID = "puntenoverzicht-container";
+  const BTN_ID = "outsmart-grid-btn";
+  const CONTAINER_ID = "outsmart-container";
 
+  // ---------- helpers ----------
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
   const parseScore = (desc) => {
-    if (!desc) return null;
-    const m = desc.match(/^([\d,\.]+)\/([\d,\.]+)$/);
+    const m = (desc || "").match(/^([\d,\.]+)\/([\d,\.]+)$/);
     if (!m) return null;
     const num = parseFloat(m[1].replace(",", "."));
     const den = parseFloat(m[2].replace(",", "."));
-    if (!isFinite(num) || !isFinite(den) || den === 0) return null;
-    return { num, den };
+    return isFinite(num) && isFinite(den) && den !== 0 ? { num, den } : null;
   };
+  const pct = (n, d) => (Math.round((n / d) * 1000) / 10) + "%";
+  const sum = (scores) => scores.reduce((t, s) => (s ? { num: t.num + s.num, den: t.den + s.den } : t), { num: 0, den: 0 });
+  const scoreOf = (item) => parseScore(item.graphic && item.graphic.description);
 
-  const pct = (num, den) => (Math.round((num / den) * 1000) / 10).toString() + "%";
+  const COLORS = { greenAt: 0.68, yellowAt: 0.5, green: "#2e7d32", yellow: "#f9a825", red: "#d32f2f" };
+  const colorFor = (frac) =>
+    frac >= COLORS.greenAt ? COLORS.green : frac >= COLORS.yellowAt ? COLORS.yellow : COLORS.red;
 
-  let colorSettings = { greenAt: 0.68, yellowAt: 0.5, cGreen: "#2e7d32", cYellow: "#f9a825", cRed: "#d32f2f" };
-
-  function colorFor(frac) {
-    if (frac >= colorSettings.greenAt) return colorSettings.cGreen;
-    if (frac >= colorSettings.yellowAt) return colorSettings.cYellow;
-    return colorSettings.cRed;
-  }
-
-  async function fetchEvaluations() {
-    const res = await fetch("/results/api/v1/evaluations?itemsOnPage=500", {
-      credentials: "same-origin",
-    });
+  // ---------- data ----------
+  const fetchEvaluations = async () => {
+    const res = await fetch("/results/api/v1/evaluations?itemsOnPage=500", { credentials: "same-origin" });
     if (!res.ok) throw new Error("Kon resultaten niet ophalen");
     return res.json();
-  }
+  };
 
   function buildData(results) {
     const periods = new Map();
-    for (const r of results) {
+    for (const r of results || []) {
       if (!r || r.type !== "normal" || !r.period) continue;
-      const pname = r.period.name;
-      if (!periods.has(pname)) periods.set(pname, new Map());
-      const period = periods.get(pname);
+      const period = periods.get(r.period.name) || periods.set(r.period.name, new Map()).get(r.period.name);
       for (const course of r.courses || []) {
-        const cname = course.name;
-        if (!period.has(cname)) period.set(cname, []);
-        period.get(cname).push({
-          date: r.date,
-          name: r.name,
-          graphic: r.graphic,
-        });
+        const list = period.get(course.name) || period.set(course.name, []).get(course.name);
+        list.push({ date: r.date, name: r.name, graphic: r.graphic });
       }
     }
-    for (const period of periods.values()) {
-      for (const list of period.values()) list.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-    }
+    for (const period of periods.values())
+      for (const list of period.values())
+        list.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
     return periods;
-  }
-
-  function el(tag, className, text) {
-    const e = document.createElement(tag);
-    if (className) e.className = className;
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-
-  function cellFor(num, den, threshold) {
-    const td = el("td", "po-total");
-    if (den > 0) {
-      td.textContent = pct(num, den);
-    }
-    return td;
-  }
-
-  function detailTable(period, threshold) {
-    const table = el("table", "po-table");
-    let longest = 0;
-    for (const list of period.values()) longest = Math.max(longest, list.length);
-    let grandNum = 0;
-    let grandDen = 0;
-
-    for (const [courseName, items] of period) {
-      const tr = el("tr");
-      tr.appendChild(el("th", "po-course", courseName));
-      let num = 0;
-      let den = 0;
-      for (const item of items) {
-        const desc = item.graphic && item.graphic.description;
-        const td = el("td", "po-cell");
-        td.textContent = desc || "–";
-        if (item.name) td.title = item.name;
-        // Use Smartschool's own color (graphic.color) via its own CSS classes;
-        // fall back to our thresholds when the site gives no color.
-        const score = parseScore(desc);
-        const siteColor = item.graphic && item.graphic.color;
-        if (siteColor) {
-          td.classList.add("c-" + siteColor + "-combo--300");
-        } else if (score) {
-          td.style.color = colorFor(score.num / score.den);
-        }
-        tr.appendChild(td);
-        if (score) {
-          num += score.num;
-          den += score.den;
-        }
-      }
-      for (let i = items.length; i < longest; i++) tr.appendChild(el("td", "po-cell"));
-      tr.appendChild(cellFor(num, den, threshold));
-      grandNum += num;
-      grandDen += den;
-      table.appendChild(tr);
-    }
-
-    const totalRow = el("tr", "po-total-row");
-    totalRow.appendChild(el("th", "po-course", "Totaal"));
-    for (let i = 0; i < longest; i++) totalRow.appendChild(el("td", "po-cell"));
-    totalRow.appendChild(cellFor(grandNum, grandDen, threshold));
-    table.appendChild(totalRow);
-    return table;
-  }
-
-  function summaryTable(periods, threshold) {
-    const courses = new Set();
-    for (const period of periods.values()) {
-      for (const name of period.keys()) courses.add(name);
-    }
-    const courseNames = [...courses].sort();
-    const periodNames = [...periods.keys()];
-
-    const table = el("table", "po-table");
-    const header = el("tr");
-    header.appendChild(el("th", "po-course", "Vak"));
-    for (const p of periodNames) header.appendChild(el("th", "po-head", p));
-    header.appendChild(el("th", "po-head", "Totaal"));
-    table.appendChild(header);
-
-    const periodTotals = new Map(periodNames.map((p) => [p, { num: 0, den: 0 }]));
-    let grandNum = 0;
-    let grandDen = 0;
-
-    for (const courseName of courseNames) {
-      const tr = el("tr");
-      tr.appendChild(el("th", "po-course", courseName));
-      let subjNum = 0;
-      let subjDen = 0;
-      for (const p of periodNames) {
-        let num = 0;
-        let den = 0;
-        const items = periods.get(p).get(courseName);
-        if (items) {
-          for (const item of items) {
-            const s = parseScore(item.graphic && item.graphic.description);
-            if (s) {
-              num += s.num;
-              den += s.den;
-            }
-          }
-        }
-        tr.appendChild(cellFor(num, den, threshold));
-        subjNum += num;
-        subjDen += den;
-        periodTotals.get(p).num += num;
-        periodTotals.get(p).den += den;
-      }
-      tr.appendChild(cellFor(subjNum, subjDen, threshold));
-      grandNum += subjNum;
-      grandDen += subjDen;
-      table.appendChild(tr);
-    }
-
-    const totalRow = el("tr", "po-total-row");
-    totalRow.appendChild(el("th", "po-course", "Totaal"));
-    for (const p of periodNames) {
-      const t = periodTotals.get(p);
-      totalRow.appendChild(cellFor(t.num, t.den, threshold));
-    }
-    totalRow.appendChild(cellFor(grandNum, grandDen, threshold));
-    table.appendChild(totalRow);
-    return table;
   }
 
   function buildTrends(periods) {
     const trends = new Map();
-    for (const period of periods.values()) {
-      for (const [courseName, items] of period) {
-        if (!trends.has(courseName)) trends.set(courseName, []);
+    for (const period of periods.values())
+      for (const [course, items] of period)
         for (const item of items) {
-          const s = parseScore(item.graphic && item.graphic.description);
-          if (s) {
-            trends.get(courseName).push({
-              date: item.date,
-              name: item.name,
-              pct: s.num / s.den,
-            });
-          }
+          const s = scoreOf(item);
+          if (!s) continue;
+          const list = trends.get(course) || trends.set(course, []).get(course);
+          list.push({ date: item.date, pct: s.num / s.den });
         }
-      }
-    }
-    for (const list of trends.values()) list.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    for (const list of trends.values()) list.sort((a, b) => a.date.localeCompare(b.date));
     return trends;
   }
 
-  function trendView(trends, threshold) {
+  // ---------- tables ----------
+  const table = () => el("table", "po-table");
+  const totalCell = (t) => {
+    const td = el("td", "po-total");
+    if (t.den > 0) td.textContent = pct(t.num, t.den);
+    return td;
+  };
+  function appendTotal(tr, totals, leading = ["Totaal"]) {
+    for (const text of leading) tr.appendChild(el("th", "po-course", text));
+    for (const t of totals) tr.appendChild(totalCell(t));
+    return tr;
+  }
+
+  function row(tr, ...cells) {
+    for (const c of cells) tr.appendChild(c);
+    return tr;
+  }
+
+  function scoreCell(item) {
+    const td = el("td", "po-cell");
+    const desc = item.graphic && item.graphic.description;
+    td.textContent = desc || "–";
+    if (item.name) td.title = item.name;
+    const siteColor = item.graphic && item.graphic.color;
+    const s = scoreOf(item);
+    if (siteColor) td.classList.add("c-" + siteColor + "-combo--300");
+    else if (s) td.style.color = colorFor(s.num / s.den);
+    return td;
+  }
+
+  // Detail: one row per course, one cell per evaluation, plus a total column.
+  function detailTable(period) {
+    const t = table();
+    let longest = 0;
+    for (const items of period.values()) longest = Math.max(longest, items.length);
+    let grand = { num: 0, den: 0 };
+    for (const [course, items] of period) {
+      const tr = row(el("tr"), el("th", "po-course", course), ...items.map(scoreCell));
+      for (let i = items.length; i < longest; i++) tr.appendChild(el("td", "po-cell"));
+      const s = sum(items.map(scoreOf));
+      grand.num += s.num;
+      grand.den += s.den;
+      t.appendChild(row(tr, totalCell(s)));
+    }
+    const tr = appendTotal(el("tr", "po-total-row"), [grand]);
+    for (let i = 0; i < longest; i++) tr.insertBefore(el("td", "po-cell"), tr.lastChild);
+    t.appendChild(tr);
+    return t;
+  }
+
+  // Summary: one row per course with per-period totals, plus a grand total row.
+  function summaryTable(periods) {
+    const t = table();
+    const periodNames = [...periods.keys()];
+    const courses = [...new Set([...periods.values()].flatMap((p) => [...p.keys()]))].sort();
+
+    const header = row(el("tr"), el("th", "po-course", "Vak"), ...periodNames.map((p) => el("th", "po-head", p)), el("th", "po-head", "Totaal"));
+    t.appendChild(header);
+
+    const periodTotals = new Map(periodNames.map((p) => [p, { num: 0, den: 0 }]));
+    let grand = { num: 0, den: 0 };
+    for (const course of courses) {
+      let courseTotal = { num: 0, den: 0 };
+      const tr = el("tr");
+      tr.appendChild(el("th", "po-course", course));
+      for (const p of periodNames) {
+        const items = periods.get(p).get(course) || [];
+        const s = sum(items.map(scoreOf));
+        tr.appendChild(totalCell(s));
+        courseTotal.num += s.num; courseTotal.den += s.den;
+        periodTotals.get(p).num += s.num; periodTotals.get(p).den += s.den;
+      }
+      tr.appendChild(totalCell(courseTotal));
+      grand.num += courseTotal.num; grand.den += courseTotal.den;
+      t.appendChild(tr);
+    }
+    t.appendChild(appendTotal(el("tr", "po-total-row"), [...periodNames.map((p) => periodTotals.get(p)), grand]));
+    return t;
+  }
+
+  // ---------- trend chart (pure SVG) ----------
+  function trendView(trends) {
     const wrap = el("div", "po-trend");
     const courseNames = [...trends.keys()].sort();
-    if (courseNames.length === 0) {
-      wrap.appendChild(el("div", "po-loading", "Geen punten gevonden voor een trendgrafiek."));
-      return wrap;
-    }
+    if (!courseNames.length) return el("div", "po-trend", "Geen punten gevonden voor een trendgrafiek.");
 
-    const chartHost = el("div", "po-chart");
+    const host = el("div", "po-chart");
     const select = el("select", "po-select");
     for (const name of courseNames) {
       const opt = el("option", undefined, name);
@@ -212,96 +155,55 @@
       select.appendChild(opt);
     }
 
-    function renderChart(courseName) {
-      const points = trends.get(courseName);
-      const W = 640;
-      const H = 260;
-      const PAD_L = 42;
-      const PAD_B = 24;
-      const PAD_T = 12;
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      svg.classList.add("po-trend-svg");
-
-      const plotW = W - PAD_L - 12;
-      const plotH = H - PAD_T - PAD_B;
-      const x = (i) => PAD_L + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
-      const y = (p) => PAD_T + (1 - Math.min(1, Math.max(0, p))) * plotH;
-
-      const mk = (tag, attrs, text) => {
-        const e = document.createElementNS(svgNS, tag);
+    function render(course) {
+      const points = trends.get(course);
+      const W = 640, H = 260, PL = 42, PT = 12, PB = 24;
+      const pw = W - PL - 12, ph = H - PT - PB;
+      const x = (i) => PL + (points.length === 1 ? pw / 2 : (i / (points.length - 1)) * pw);
+      const y = (p) => PT + (1 - Math.min(1, Math.max(0, p))) * ph;
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, attrs = {}, text) => {
+        const e = document.createElementNS(NS, tag);
         for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
         if (text !== undefined) e.textContent = text;
         return e;
       };
+      const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, class: "po-trend-svg" });
 
       for (let g = 0; g <= 4; g++) {
-        const gy = PAD_T + (g / 4) * plotH;
-        svg.appendChild(mk("line", { x1: PAD_L, y1: gy, x2: W - 12, y2: gy, class: "po-grid-line" }));
+        const gy = PT + (g / 4) * ph;
+        svg.appendChild(mk("line", { x1: PL, y1: gy, x2: W - 12, y2: gy, class: "po-grid-line" }));
         svg.appendChild(mk("text", { x: 8, y: gy + 4, class: "po-axis-text" }, (100 - g * 25) + "%"));
       }
-
-      if (points.length > 1) {
-        const path = points.map((p, i) => `${x(i)},${y(p.pct)}`).join(" ");
-        svg.appendChild(mk("polyline", { points: path, class: "po-trend-line" }));
-      }
-
-      let sum = 0;
-      const labelEvery = Math.max(1, Math.ceil(points.length / 8));
-      points.forEach((p, i) => {
-        sum += p.pct;
-        svg.appendChild(mk("circle", {
-          cx: x(i),
-          cy: y(p.pct),
-          r: 4,
-          class: "po-point",
-          style: `fill:${colorFor(p.pct)}`,
+      if (points.length > 1)
+        svg.appendChild(mk("polyline", {
+          points: points.map((p, i) => `${x(i)},${y(p.pct)}`).join(" "),
+          class: "po-trend-line",
         }));
-        if (i % labelEvery === 0) {
-          svg.appendChild(mk("text", { x: x(i), y: H - 6, class: "po-axis-text", "text-anchor": "middle" }, (p.date || "").slice(0, 5)));
-        }
+
+      const labelEvery = Math.max(1, Math.ceil(points.length / 8));
+      const avg = points.reduce((t, p) => t + p.pct, 0) / points.length;
+      points.forEach((p, i) => {
+        svg.appendChild(mk("circle", { cx: x(i), cy: y(p.pct), r: 4, class: "po-point", style: `fill:${colorFor(p.pct)}` }));
+        if (i % labelEvery === 0)
+          svg.appendChild(mk("text", { x: x(i), y: H - 6, class: "po-axis-text", "text-anchor": "middle" }, p.date.slice(0, 5)));
       });
-
-      const avg = sum / points.length;
-      svg.appendChild(mk("line", {
-        x1: PAD_L, y1: y(avg), x2: W - 12, y2: y(avg), class: "po-avg-line",
-      }));
-      svg.appendChild(mk("text", { x: W - 12, y: y(avg) - 5, class: "po-avg-text", "text-anchor": "end" },
-        "gem. " + pct(Math.round(avg * 1000), 10)));
-
-      chartHost.replaceChildren(svg);
+      svg.appendChild(mk("line", { x1: PL, y1: y(avg), x2: W - 12, y2: y(avg), class: "po-avg-line" }));
+      svg.appendChild(mk("text", { x: W - 12, y: y(avg) - 5, class: "po-avg-text", "text-anchor": "end" }, "gem. " + pct(Math.round(avg * 1000), 10)));
+      host.replaceChildren(svg);
     }
 
-    select.addEventListener("change", () => renderChart(select.value));
+    select.addEventListener("change", () => render(select.value));
     const picker = el("div", "po-picker");
     picker.appendChild(select);
-    wrap.appendChild(picker);
-    wrap.appendChild(chartHost);
-    renderChart(courseNames[0]);
+    wrap.append(picker, host);
+    render(courseNames[0]);
     return wrap;
   }
 
+  // ---------- overlay ----------
   async function openGrid() {
-    const stored = await chrome.storage.local.get({
-      lowThreshold: 0.5,
-      greenAt: 68,
-      yellowAt: 50,
-      cGreen: "#2e7d32",
-      cYellow: "#f9a825",
-      cRed: "#d32f2f",
-    });
-    colorSettings = {
-      greenAt: stored.greenAt / 100,
-      yellowAt: stored.yellowAt / 100,
-      cGreen: stored.cGreen,
-      cYellow: stored.cYellow,
-      cRed: stored.cRed,
-    };
-    const threshold = stored.lowThreshold;
-    const existing = document.querySelector(".po-backdrop");
-    if (existing) existing.remove();
-
+    document.querySelector(".po-backdrop")?.remove();
     const backdrop = el("div", "po-backdrop");
     const modal = el("div");
     modal.id = CONTAINER_ID;
@@ -314,30 +216,22 @@
 
     const closeModal = () => {
       backdrop.remove();
-      document.removeEventListener("keydown", escHandler);
+      document.removeEventListener("keydown", esc);
     };
-    const escHandler = (e) => {
-      if (e.key === "Escape") closeModal();
-    };
-    document.addEventListener("keydown", escHandler);
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeModal();
-    });
+    const esc = (e) => e.key === "Escape" && closeModal();
+    document.addEventListener("keydown", esc);
+    backdrop.addEventListener("click", (e) => e.target === backdrop && closeModal());
 
     try {
       const periods = buildData(await fetchEvaluations());
       loading.remove();
-
       const views = {
-        Overzicht: summaryTable(periods, threshold),
-        Trend: trendView(buildTrends(periods), threshold),
+        Overzicht: summaryTable(periods),
+        Trend: trendView(buildTrends(periods)),
       };
-      for (const [pname, period] of periods) {
-        views[pname] = detailTable(period, threshold);
-      }
+      for (const [name, period] of periods) views[name] = detailTable(period);
 
       const ordered = [...periods.keys()].reverse();
-      const pickerWrap = el("div", "po-picker");
       const select = el("select", "po-select");
       for (const name of [...ordered, "Overzicht", "Trend"]) {
         const opt = el("option", undefined, name);
@@ -346,21 +240,17 @@
       }
       const gridWrap = el("div", "po-grid");
       gridWrap.appendChild(views[ordered[0] || "Overzicht"]);
-      select.addEventListener("change", () => {
-        gridWrap.replaceChildren(views[select.value]);
-      });
-      pickerWrap.appendChild(select);
-      modal.appendChild(pickerWrap);
-      modal.appendChild(gridWrap);
+      select.addEventListener("change", () => gridWrap.replaceChildren(views[select.value]));
+
+      const picker = el("div", "po-picker");
+      picker.appendChild(select);
+      modal.append(picker, gridWrap);
 
       const close = el("button", "po-close", "Sluiten");
       close.addEventListener("click", closeModal);
       modal.appendChild(close);
-
-      modal.appendChild(
-        el("div", "po-disclaimer",
-          "Deze totalen kunnen afwijken van je werkelijke resultaten doordat niet altijd alle gegevens gekend zijn. Alles blijft op je eigen toestel.")
-      );
+      modal.appendChild(el("div", "po-disclaimer",
+        "Deze totalen kunnen afwijken van je werkelijke resultaten doordat niet altijd alle gegevens gekend zijn. Alles blijft op je eigen toestel."));
     } catch (err) {
       loading.textContent = "Fout bij ophalen van resultaten: " + err.message;
     }
@@ -368,10 +258,8 @@
 
   function addButton() {
     if (document.getElementById(BTN_ID)) return;
-    const sidebar = document.querySelector(".sidebar-results > :first-child");
-    const host = sidebar || document.querySelector("#smscMain");
+    const host = document.querySelector(".sidebar-results > :first-child") || document.getElementById("smscMain");
     if (!host) return;
-
     const btn = el("button", "po-grid-btn");
     btn.id = BTN_ID;
     btn.type = "button";
@@ -385,8 +273,7 @@
     host.appendChild(btn);
   }
 
-  const mainObserver = new MutationObserver(() => addButton());
   const main = document.getElementById("smscMain");
-  if (main) mainObserver.observe(main, { childList: true, subtree: false });
+  if (main) new MutationObserver(addButton).observe(main, { childList: true, subtree: false });
   addButton();
 })();
